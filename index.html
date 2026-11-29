@@ -5,9 +5,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sistema Possível | Gestão Escolar</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f8f8f6;color:#222}
+
 header{
     background:#f5df79;
     padding:18px 20px;
@@ -40,35 +42,92 @@ header p{
     margin:5px 0 0;
     font-size:14px;
 }
+
 .layout{display:flex;min-height:calc(100vh - 85px)}
 nav{background:#222;color:white;width:220px;padding:20px 12px}
-nav button{display:block;width:100%;text-align:left;background:none;border:0;color:white;padding:14px 12px;font-size:15px;border-radius:8px;margin-bottom:5px}
-nav button:hover,nav button.active{background:#f2d65c;color:#222}
+
+nav button{
+    display:block;
+    width:100%;
+    text-align:left;
+    background:none;
+    border:0;
+    color:white;
+    padding:14px 12px;
+    font-size:15px;
+    border-radius:8px;
+    margin-bottom:5px
+}
+
+nav button:hover,nav button.active{
+    background:#f2d65c;
+    color:#222
+}
+
 main{padding:25px;width:100%}
 h2{margin-top:5px}
-.welcome{background:white;border-radius:14px;padding:24px;margin-top:20px;border:1px solid #eee}
+
+.welcome{
+    background:white;
+    border-radius:14px;
+    padding:24px;
+    margin-top:20px;
+    border:1px solid #eee
+}
+
 .welcome h3{font-size:23px;margin-top:0}
 .welcome p{line-height:1.6;color:#555}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px;margin-top:25px}
-.card{background:white;border:1px solid #eee;border-radius:12px;padding:18px}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:15px;
+    margin-top:25px
+}
+
+.card{
+    background:white;
+    border:1px solid #eee;
+    border-radius:12px;
+    padding:18px
+}
+
 .card h3{margin-top:0;font-size:17px}
 .card p{color:#666;font-size:14px}
-footer{padding:20px;text-align:center;color:#777;font-size:13px}
+
+footer{
+    padding:20px;
+    text-align:center;
+    color:#777;
+    font-size:13px
+}
+
 @media(max-width:600px){
-.layout{flex-direction:column}
-nav{width:100%;display:flex;overflow-x:auto;padding:8px}
-nav button{white-space:nowrap;width:auto;margin:0 3px;font-size:13px}
-main{padding:17px}
-header h1{font-size:18px}
+    .layout{flex-direction:column}
+    nav{
+        width:100%;
+        display:flex;
+        overflow-x:auto;
+        padding:8px
+    }
+    nav button{
+        white-space:nowrap;
+        width:auto;
+        margin:0 3px;
+        font-size:13px
+    }
+    main{padding:17px}
+    header h1{font-size:18px}
 }
 </style>
 </head>
+
 <body>
 
 <header>
     <div class="logos">
-        <img src="IMG_20261116_WA0077.jpg" alt="Logo Possível">
-        <img src="file_000000012a8820efa228108002abcb.png" alt="Logo PAE">
+        <img src="IMG-20261116-WA0077.jpg" alt="Logo Possível">
+        <img src="file_0000000012a8820e8fa228108002abcb.png" alt="Logo PAE">
     </div>
 
     <div>
@@ -76,8 +135,9 @@ header h1{font-size:18px}
         <p>Gestão Escolar</p>
     </div>
 </header>
-  
+
 <div class="layout">
+
 <nav>
 <button class="active" onclick="abrir('Visão geral',this)">Visão geral</button>
 <button onclick="abrir('Alunos',this)">Alunos</button>
@@ -90,29 +150,50 @@ header h1{font-size:18px}
 </nav>
 
 <main id="conteudo">
+
 <h2>Visão geral</h2>
+
 <div class="welcome">
 <h3>Bem-vindo ao Sistema Possível</h3>
 <p>Selecione uma opção no menu para começar.</p>
 </div>
 
 <div class="cards">
-<div class="card"><h3>Alunos</h3><p>Cadastro e acompanhamento de alunos.</p></div>
-<div class="card"><h3>Cursos</h3><p>Organização dos cursos oferecidos.</p></div>
-<div class="card"><h3>Matrículas</h3><p>Controle de matrículas e vínculos.</p></div>
-<div class="card"><h3>Mensalidades</h3><p>Controle de cobranças e pagamentos.</p></div>
+<div class="card">
+<h3>Alunos</h3>
+<p>Cadastro e acompanhamento de alunos.</p>
 </div>
+
+<div class="card">
+<h3>Cursos</h3>
+<p>Organização dos cursos oferecidos.</p>
+</div>
+
+<div class="card">
+<h3>Matrículas</h3>
+<p>Controle de matrículas e vínculos.</p>
+</div>
+
+<div class="card">
+<h3>Mensalidades</h3>
+<p>Controle de cobranças e pagamentos.</p>
+</div>
+</div>
+
 </main>
 </div>
+
 <footer>Possível • A meta é não desistir das metas.</footer>
 
 <script>
 function abrir(nome,botao){
-document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
-botao.classList.add('active');
-document.getElementById('conteudo').innerHTML=
-'<h2>'+nome+'</h2><div class="welcome"><h3>'+nome+'</h3><p>Esta área do Sistema Possível será desenvolvida na próxima etapa.</p><p>Em breve você poderá gerenciar tudo por aqui.</p></div>';
+    document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+    botao.classList.add('active');
+
+    document.getElementById('conteudo').innerHTML=
+    '<h2>'+nome+'</h2><div class="welcome"><h3>'+nome+'</h3><p>Esta área do Sistema Possível será desenvolvida na próxima etapa.</p><p>Em breve você poderá gerenciar tudo por aqui.</p></div>';
 }
 </script>
+
 </body>
 </html>
