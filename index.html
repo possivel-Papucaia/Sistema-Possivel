@@ -8,10 +8,38 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f8f8f6;color:#222}
-header{background:#f5df79;padding:18px 20px;display:flex;align-items:center;gap:15px}
-.logo{background:white;padding:10px;border-radius:10px;font-weight:bold;text-align:center}
-header h1{font-size:21px;margin:0}
-header p{margin:5px 0 0;font-size:14px}
+header{
+    background:#f5df79;
+    padding:18px 20px;
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.logos{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.logos img{
+    max-height:65px;
+    max-width:140px;
+    object-fit:contain;
+    background:white;
+    border-radius:8px;
+    padding:5px;
+}
+
+header h1{
+    font-size:21px;
+    margin:0;
+}
+
+header p{
+    margin:5px 0 0;
+    font-size:14px;
+}
 .layout{display:flex;min-height:calc(100vh - 85px)}
 nav{background:#222;color:white;width:220px;padding:20px 12px}
 nav button{display:block;width:100%;text-align:left;background:none;border:0;color:white;padding:14px 12px;font-size:15px;border-radius:8px;margin-bottom:5px}
@@ -36,14 +64,19 @@ header h1{font-size:18px}
 </style>
 </head>
 <body>
-<header>
-<div class="logo">POSSÍVEL<br><small>PAE</small></div>
-<div>
-<h1>Sistema Possível</h1>
-<p>Gestão Escolar</p>
-</div>
-</header>
 
+<header>
+    <div class="logos">
+        <img src="IMG_20261116_WA0077.jpg" alt="Logo Possível">
+        <img src="file_000000012a8820efa228108002abcb.png" alt="Logo PAE">
+    </div>
+
+    <div>
+        <h1>Sistema Possível</h1>
+        <p>Gestão Escolar</p>
+    </div>
+</header>
+  
 <div class="layout">
 <nav>
 <button class="active" onclick="abrir('Visão geral',this)">Visão geral</button>
