@@ -228,6 +228,57 @@ header{
         font-size:12px !important;
     }
 }
+    /* Organização do cadastro de alunos */
+#formAluno {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#formAluno label {
+    display: block;
+    font-weight: 600;
+    margin-top: 10px;
+    color: #333;
+}
+
+#formAluno input,
+#formAluno textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+    background: #fff;
+}
+
+#formAluno textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+#formAluno button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 12px;
+    background: #f5df79;
+    color: #222;
+    border: none;
+    border-radius: 10px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#formAluno button:hover {
+    background: #e8cc43;
+}
+
+#listaAlunos .card {
+    margin-top: 15px;
+    padding: 20px;
+    border-radius: 12px;
+}
 </style>
 </head>
 
