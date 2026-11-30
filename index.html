@@ -295,10 +295,113 @@ function abrir(nome,botao){
     document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
     botao.classList.add('active');
 
-    document.getElementById('conteudo').innerHTML=
-    '<h2>'+nome+'</h2><div class="welcome"><h3>'+nome+'</h3><p>Esta área do Sistema Possível será desenvolvida na próxima etapa.</p><p>Em breve você poderá gerenciar tudo por aqui.</p></div>';
+    const conteudo = document.getElementById('conteudo');
+
+    if(nome === 'Alunos'){
+        conteudo.innerHTML = `
+            <h2>Cadastro de Alunos</h2>
+
+            <div class="welcome">
+                <h3>Novo aluno</h3>
+
+                <form id="formAluno">
+                    <label>Nome completo</label>
+                    <input type="text" id="nomeAluno" required>
+
+                    <label>CPF</label>
+                    <input type="text" id="cpfAluno" placeholder="000.000.000-00">
+
+                    <label>Data de nascimento</label>
+                    <input type="date" id="nascimentoAluno">
+
+                    <label>Telefone</label>
+                    <input type="tel" id="telefoneAluno">
+
+                    <label>E-mail</label>
+                    <input type="email" id="emailAluno">
+
+                    <label>Endereço</label>
+                    <input type="text" id="enderecoAluno">
+
+                    <label>Nome do responsável</label>
+                    <input type="text" id="responsavelAluno">
+
+                    <label>Observações</label>
+                    <textarea id="observacoesAluno"></textarea>
+
+                    <button type="submit">Salvar aluno</button>
+                </form>
+            </div>
+
+            <div class="welcome">
+                <h3>Alunos cadastrados</h3>
+                <div id="listaAlunos"></div>
+            </div>
+        `;
+
+        const form = document.getElementById('formAluno');
+        const lista = document.getElementById('listaAlunos');
+
+        function mostrarAlunos(){
+            const alunos = JSON.parse(localStorage.getItem('alunos') || '[]');
+
+            if(alunos.length === 0){
+                lista.innerHTML = '<p>Nenhum aluno cadastrado ainda.</p>';
+                return;
+            }
+
+            lista.innerHTML = alunos.map((aluno,index)=>`
+                <div class="card">
+                    <h3>${aluno.nome}</h3>
+                    <p><strong>CPF:</strong> ${aluno.cpf}</p>
+                    <p><strong>Telefone:</strong> ${aluno.telefone}</p>
+                    <p><strong>Responsável:</strong> ${aluno.responsavel}</p>
+                    <button onclick="excluirAluno(${index})">Excluir</button>
+                </div>
+            `).join('');
+        }
+
+        form.onsubmit = function(e){
+            e.preventDefault();
+
+            const alunos = JSON.parse(localStorage.getItem('alunos') || '[]');
+
+            alunos.push({
+                nome: document.getElementById('nomeAluno').value,
+                cpf: document.getElementById('cpfAluno').value,
+                nascimento: document.getElementById('nascimentoAluno').value,
+                telefone: document.getElementById('telefoneAluno').value,
+                email: document.getElementById('emailAluno').value,
+                endereco: document.getElementById('enderecoAluno').value,
+                responsavel: document.getElementById('responsavelAluno').value,
+                observacoes: document.getElementById('observacoesAluno').value
+            });
+
+            localStorage.setItem('alunos', JSON.stringify(alunos));
+
+            form.reset();
+            mostrarAlunos();
+            alert('Aluno cadastrado com sucesso!');
+        };
+
+        mostrarAlunos();
+
+    } else {
+        conteudo.innerHTML =
+        '<h2>'+nome+'</h2><div class="welcome"><h3>'+nome+'</h3><p>Esta área do Sistema Possível será desenvolvida na próxima etapa.</p><p>Em breve você poderá gerenciar tudo por aqui.</p></div>';
+    }
+}
+
+function excluirAluno(index){
+    const alunos = JSON.parse(localStorage.getItem('alunos') || '[]');
+
+    if(confirm('Deseja realmente excluir este aluno?')){
+        alunos.splice(index,1);
+        localStorage.setItem('alunos',JSON.stringify(alunos));
+
+        document.querySelector('nav button.active').click();
+    }
 }
 </script>
-
 </body>
 </html>
